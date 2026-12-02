@@ -2,34 +2,30 @@ use std::{hash::Hash, collections::HashMap};
 
 pub struct Real;
 
-#[allow(dead_code)]
-pub struct Example;
+/// The `N`th example input (0-based).
+#[cfg(test)]
+pub struct Example<const N: usize>;
 
+/// Selects which input a puzzle runs on: slot 0 is the real input, slot `N + 1` is `Example<N>`.
 pub trait InputSource {
-    const EXAMPLE: bool;
-    const SLOT: usize = Self::EXAMPLE as usize;
+    const SLOT: usize;
+    const EXAMPLE: bool = Self::SLOT != 0;
 }
 
 impl InputSource for Real {
-    const EXAMPLE: bool = false;
+    const SLOT: usize = 0;
 }
 
-impl InputSource for Example {
-    const EXAMPLE: bool = true;
+#[cfg(test)]
+impl<const N: usize> InputSource for Example<N> {
+    const SLOT: usize = N + 1;
 }
 
 pub fn frequencies<A: Eq+Hash, B: Iterator<Item = A>>(iter: B) -> HashMap<A, u64> {
     iter.fold(
         HashMap::new(),
         |mut freqs, val| {
-            match freqs.get_mut(&val) {
-                Some(freq) => {
-                    *freq += 1;
-                },
-                None => {
-                    freqs.insert(val,1);
-                },
-            }
+            *freqs.entry(val).or_insert(0) += 1;
             freqs
         }
     )

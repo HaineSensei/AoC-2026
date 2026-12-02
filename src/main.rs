@@ -1,3 +1,5 @@
+#![feature(const_trait_impl, const_array)]
+
 mod day01;
 mod day02;
 mod day03;
@@ -20,4 +22,10 @@ fn main() {
     println!();
     println!("Part 2");
     day01::b::solve::<Real>();
+    println!();
+    println!("Day 2 Part 1");
+    day02::a::solve::<Real>();
+    println!();
+    println!("Part 2");
+    day02::b::solve::<Real>();
 }

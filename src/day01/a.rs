@@ -28,6 +28,6 @@ mod tests {
 
     #[test]
     fn test_solve_example() {
-        solve::<Example>();
+        solve::<Example<0>>();
     }
 }

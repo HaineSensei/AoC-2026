@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- **Rust 1.85 or newer** (edition 2024).
-- **Puzzle inputs**, which aren't included: Advent of Code asks that they not be redistributed. Each day loads its inputs from `src/dayNN/` at compile time, so they must exist for the crate to build. See the `include_str!` calls in that day's `mod.rs` for the exact files; typically `input.txt` (your puzzle input) and `input.txt.eg` (the example from the puzzle text).
+- **Nightly Rust**, for const array/closure features (see the `#![feature]` line in `src/main.rs`). `rust-toolchain.toml` selects it automatically under rustup.
+- **Puzzle inputs**, which aren't included: Advent of Code asks that they not be redistributed. Each day loads its inputs from `src/dayNN/` at compile time, so they must exist for the crate to build. See the `include_str!` calls in that day's `mod.rs` for the exact files; typically `input.txt` (your puzzle input) plus one or more example inputs from the puzzle text (`input.txt.eg`, or `input.txt.N.eg` when there are several).
 
 ## Running
 
