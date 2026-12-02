@@ -1,5 +1,7 @@
 use std::{hash::Hash, collections::HashMap};
 
+pub type Init<T> = Box<dyn FnOnce() -> T + Send>;
+
 pub struct Real;
 
 /// The `N`th example input (0-based).

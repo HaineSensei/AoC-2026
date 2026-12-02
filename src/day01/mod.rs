@@ -1,5 +1,5 @@
 use std::{array::from_fn, collections::HashMap, sync::LazyLock};
-use crate::shared::*;
+use crate::shared::{frequencies, Init};
 
 pub mod a;
 pub mod b;
@@ -8,8 +8,6 @@ const INPUT: [&str;2] = [
     include_str!("input.txt"),
     include_str!("input.txt.eg")
 ];
-
-type Init<T> = Box<dyn FnOnce() -> T + Send>;   
 
 static VALUES: LazyLock<[LazyLock<Vec<u64>,Init<Vec<u64>>>;INPUT.len()]> = LazyLock::new(|| 
     from_fn(|idx|
