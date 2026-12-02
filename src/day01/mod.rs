@@ -1,4 +1,4 @@
-use std::{sync::LazyLock, collections::HashMap};
+use std::{array::from_fn, collections::HashMap, sync::LazyLock};
 use crate::shared::*;
 
 pub mod a;
@@ -9,26 +9,29 @@ const INPUT: [&str;2] = [
     include_str!("input.txt.eg")
 ];
 
-static VALUES: [LazyLock<Vec<u64>>;2] = [
-    LazyLock::new(||{
-        INPUT[0]
-        .lines()
-        .map(|line| line.trim().parse().unwrap())
-        .collect()
-    }),
-    LazyLock::new(||{
-        INPUT[1]
-        .lines()
-        .map(|line| line.trim().parse().unwrap())
-        .collect()
-    }),
-];
+type Init<T> = Box<dyn FnOnce() -> T + Send>;   
 
-static FREQUENCIES: [LazyLock<HashMap<u64,u64>>;2] = [
-    LazyLock::new(|| {
-        frequencies(VALUES[0].iter().copied())
-    }),
-    LazyLock::new(|| {
-        frequencies(VALUES[1].iter().copied())
-    }),
-];
+static VALUES: LazyLock<[LazyLock<Vec<u64>,Init<Vec<u64>>>;INPUT.len()]> = LazyLock::new(|| 
+    from_fn(|idx|
+        LazyLock::new(
+            Box::new(
+                move || {
+                    INPUT[idx]
+                    .lines()
+                    .map(|line| line.trim().parse().unwrap())
+                    .collect()
+                }
+            ) as Init<_>
+        ),
+    )
+);
+
+static FREQUENCIES: LazyLock<[LazyLock<HashMap<u64,u64>,Init<HashMap<u64,u64>>>;INPUT.len()]> = LazyLock::new(||
+    from_fn(|idx|
+        LazyLock::new(
+            Box::new(
+                move || frequencies(VALUES[idx].iter().copied())
+            ) as Init<_>
+        )
+    )
+);
