@@ -12,10 +12,12 @@ mod day11;
 mod day12;
 mod shared;
 
+use shared::Real;
+
 fn main() {
     println!("Day 1 Part 1");
-    day01::a::solve();
+    day01::a::solve::<Real>();
     println!();
     println!("Part 2");
-    day01::b::solve();
+    day01::b::solve::<Real>();
 }
