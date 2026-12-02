@@ -6,24 +6,15 @@ pub struct Real;
 pub struct Example;
 
 pub trait InputSource {
-    fn slot() -> usize;
-
     const EXAMPLE: bool;
+    const SLOT: usize = Self::EXAMPLE as usize;
 }
 
 impl InputSource for Real {
-    fn slot() -> usize {
-        0
-    }
-
     const EXAMPLE: bool = false;
 }
 
 impl InputSource for Example {
-    fn slot() -> usize {
-        1
-    }
-
     const EXAMPLE: bool = true;
 }
 

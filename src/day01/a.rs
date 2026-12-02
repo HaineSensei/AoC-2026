@@ -4,7 +4,7 @@ use super::FREQUENCIES;
 use crate::shared::{InputSource};
 
 pub fn solve<S:InputSource>() {
-    let frequencies = &FREQUENCIES[S::slot()];
+    let frequencies = &FREQUENCIES[S::SLOT];
     let mut values_without_repeats = {
         frequencies
         .keys()
