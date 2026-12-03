@@ -3,7 +3,7 @@ use std::str::FromStr;
 pub mod a;
 pub mod b;
 
-const INPUT: [&str; 11] = [
+const INPUT: [&str; 17] = [
     include_str!("input.txt"),
     include_str!("input.eg.0.txt"),
     include_str!("input.eg.1.txt"),
@@ -15,6 +15,12 @@ const INPUT: [&str; 11] = [
     include_str!("input.eg.7.txt"),
     include_str!("input.eg.8.txt"),
     include_str!("input.eg.9.txt"),
+    include_str!("input.eg.10.txt"),
+    include_str!("input.eg.11.txt"),
+    include_str!("input.eg.12.txt"),
+    include_str!("input.eg.13.txt"),
+    include_str!("input.eg.14.txt"),
+    include_str!("input.eg.15.txt"),
 ]
 .map(str::trim_ascii);
 
@@ -40,40 +46,4 @@ impl FromStr for Grid {
             Ok(Self { size, data })
         }
     }
-}
-
-impl Grid {
-    fn covers(&self, Square { base_x, base_y, side_length }: Square) -> bool {
-        self.data[base_x][base_y] 
-        && self.data[base_x + side_length][base_y] 
-        && self.data[base_x][base_y + side_length]
-        && self.data[base_x + side_length][base_y + side_length]
-    }
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-struct Square {
-    base_x: usize,
-    base_y: usize,
-    side_length: usize
-}
-
-fn squares_for_side_length(side_length: usize, grid_size: usize) -> impl Iterator<Item = Square> {
-    let count = grid_size-side_length;
-    (0..count).flat_map(move |base_x|(0..count).map(move |base_y|Square { base_x, base_y, side_length }))
-}
-
-fn squares(grid_size: usize) -> Box<dyn Iterator<Item = Square>> {
-    let init: Box<dyn Iterator<Item = Square>> = Box::new(std::iter::empty());
-    (1..grid_size)
-    .fold(
-        init,
-        |curr_iter,side_length| {
-            Box::new(
-                curr_iter.chain(
-                    squares_for_side_length(side_length, grid_size)
-                )
-            )
-        }
-    )
 }
