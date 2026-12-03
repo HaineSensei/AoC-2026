@@ -1,3 +1,4 @@
 /target
 src/day*/input*
 day bodies/
+tests/expected/

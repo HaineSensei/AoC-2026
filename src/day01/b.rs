@@ -17,7 +17,7 @@ pub fn solve<S:InputSource>() {
         assert_eq!(HashSet::from([a,b,c]), HashSet::from([45, 78, 55]));
         assert_eq!(a*b*c, 193050);
     }
-    println!("top 3: {a}, {b}, {c}");
+    println!("bottom 3: {a}, {b}, {c}");
     println!("product: {}", a*b*c);
 }
 
