@@ -5,14 +5,14 @@ pub mod b;
 
 const INPUT: [&str;9] = [
     include_str!("input.txt"),
-    include_str!("input.txt.0.eg"),
-    include_str!("input.txt.1.eg"),
-    include_str!("input.txt.2.eg"),
-    include_str!("input.txt.3.eg"),
-    include_str!("input.txt.4.eg"),
-    include_str!("input.txt.5.eg"),
-    include_str!("input.txt.6.eg"),
-    include_str!("input.txt.7.eg"),
+    include_str!("input.eg.0.txt"),
+    include_str!("input.eg.1.txt"),
+    include_str!("input.eg.2.txt"),
+    include_str!("input.eg.3.txt"),
+    include_str!("input.eg.4.txt"),
+    include_str!("input.eg.5.txt"),
+    include_str!("input.eg.6.txt"),
+    include_str!("input.eg.7.txt"),
 ]
 .map(str::trim_ascii);
 

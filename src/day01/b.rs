@@ -22,12 +22,12 @@ pub fn solve<S:InputSource>() {
 }
 
 #[cfg(test)]
-mod tests {
+mod example_tests {
     use super::solve;
     use crate::shared::Example;
 
     #[test]
-    fn test_solve_example() {
+    fn eg_0() {
         solve::<Example<0>>();
     }
 }

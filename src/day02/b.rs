@@ -39,27 +39,27 @@ pub fn solve<S: InputSource>() {
 }
 
 #[cfg(test)]
-mod tests {
+mod example_tests {
     use super::solve;
     use crate::shared::Example;
 
     #[test]
-    fn test_example_4() {
+    fn eg_4() {
         solve::<Example<4>>()
     }
 
     #[test]
-    fn test_example_5() {
+    fn eg_5() {
         solve::<Example<5>>()
     }
 
     #[test]
-    fn test_example_6() {
+    fn eg_6() {
         solve::<Example<6>>()
     }
 
     #[test]
-    fn test_example_7() {
+    fn eg_7() {
         solve::<Example<7>>()
     }
 }

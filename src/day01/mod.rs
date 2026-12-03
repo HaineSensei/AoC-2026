@@ -6,7 +6,7 @@ pub mod b;
 
 const INPUT: [&str;2] = [
     include_str!("input.txt"),
-    include_str!("input.txt.eg")
+    include_str!("input.eg.0.txt")
 ];
 
 static VALUES: LazyLock<[LazyLock<Vec<u64>,Init<Vec<u64>>>;INPUT.len()]> = LazyLock::new(|| 
