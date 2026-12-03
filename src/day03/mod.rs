@@ -47,3 +47,99 @@ impl FromStr for Grid {
         }
     }
 }
+
+#[cfg(test)]
+mod parse_tests {
+    use super::*;
+    use crate::shared::{Example, InputSource};
+
+    fn check_size<S: InputSource>() {
+        let grid: Grid = INPUT[S::SLOT].parse().unwrap();
+        match S::SLOT - 1 {
+            0 | 1 | 2 | 3 | 5 | 7 | 8 | 9 | 10 | 11 => assert_eq!(grid.size, 5),
+            4 => assert_eq!(grid.size, 4),
+            6 | 12 | 13 | 14 | 15 => assert_eq!(grid.size, 7),
+            _ => panic!("Unexpected example slot")
+        }
+    }
+
+    #[test]
+    fn eg_0() {
+        check_size::<Example<0>>()
+    }
+
+    #[test]
+    fn eg_1() {
+        check_size::<Example<1>>()
+    }
+
+    #[test]
+    fn eg_2() {
+        check_size::<Example<2>>()
+    }
+
+    #[test]
+    fn eg_3() {
+        check_size::<Example<3>>()
+    }
+
+    #[test]
+    fn eg_4() {
+        check_size::<Example<4>>()
+    }
+
+    #[test]
+    fn eg_5() {
+        check_size::<Example<5>>()
+    }
+
+    #[test]
+    fn eg_6() {
+        check_size::<Example<6>>()
+    }
+
+    #[test]
+    fn eg_7() {
+        check_size::<Example<7>>()
+    }
+
+    #[test]
+    fn eg_8() {
+        check_size::<Example<8>>()
+    }
+
+    #[test]
+    fn eg_9() {
+        check_size::<Example<9>>()
+    }
+
+    #[test]
+    fn eg_10() {
+        check_size::<Example<10>>()
+    }
+
+    #[test]
+    fn eg_11() {
+        check_size::<Example<11>>()
+    }
+
+    #[test]
+    fn eg_12() {
+        check_size::<Example<12>>()
+    }
+
+    #[test]
+    fn eg_13() {
+        check_size::<Example<13>>()
+    }
+
+    #[test]
+    fn eg_14() {
+        check_size::<Example<14>>()
+    }
+
+    #[test]
+    fn eg_15() {
+        check_size::<Example<15>>()
+    }
+}

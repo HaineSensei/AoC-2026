@@ -39,14 +39,6 @@ impl Grid {
 
 pub fn solve<S: InputSource>() {
     let grid: Grid = INPUT[S::SLOT].parse().unwrap();
-    if S::EXAMPLE {
-        match S::SLOT - 1 {
-            0 | 1 | 2 | 3 | 5 | 7 | 8 | 9 => assert_eq!(grid.size,5),
-            4 => assert_eq!(grid.size, 4),
-            6 => assert_eq!(grid.size, 7),
-            _ => panic!("Unexpected example slot")
-        }
-    }
     let count = {
         squares(grid.size)
         .filter(
