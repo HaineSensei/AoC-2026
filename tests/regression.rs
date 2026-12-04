@@ -76,4 +76,6 @@ regression! {
     day02_part2 => "2b",
     day03_part1 => "3a",
     day03_part2 => "3b",
+    day04_part1 => "4a",
+    day04_part2 => "4b",
 }

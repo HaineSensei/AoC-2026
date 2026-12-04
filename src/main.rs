@@ -1,4 +1,5 @@
-#![feature(const_trait_impl, const_array)]
+#![feature(const_trait_impl, const_array, ascii_char, const_index)]
+#![allow(unused)]
 
 mod day01;
 mod day02;
