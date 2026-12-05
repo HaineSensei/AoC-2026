@@ -32,3 +32,37 @@ pub fn frequencies<A: Eq+Hash, B: Iterator<Item = A>>(iter: B) -> HashMap<A, u64
         }
     )
 }
+
+pub const fn split_on<const N: usize>(c: u8, s: &str) -> [&str;N] {
+    let mut out =  ["";N];
+    let mut idx = 0;
+    let mut start_idx = 0;
+    let input = s;
+    let input_len = input.len();
+    let input = input.as_bytes();
+    let mut out_idx = 0;
+    while idx < input_len {
+        if input[idx] == c {
+            out[out_idx] = input[start_idx..idx].as_ascii().unwrap().as_str();
+            start_idx = idx+1;
+            out_idx += 1;
+        }
+        idx += 1;
+    }
+    assert!(out_idx == N - 1, "split_on: N doesn't match the number of pieces");  
+    out[N-1] = input[start_idx..input_len].as_ascii().unwrap().as_str();
+    out
+}
+
+pub const fn count_appearances_in(c: u8, s: &str) -> usize {
+    let mut count = 0;
+    let mut idx = 0;
+    let bytes = s.as_bytes();
+    while idx < bytes.len() {
+        if bytes[idx] == c {
+            count += 1
+        }
+        idx += 1;
+    }
+    count
+}

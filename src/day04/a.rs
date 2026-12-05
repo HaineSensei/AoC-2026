@@ -22,7 +22,7 @@ pub fn solve<S: InputSource>() {
 #[cfg(test)]
 mod example_tests {
     use super::*;
-    use crate::shared::Example;
+    use crate::shared::{Example, split_on};
 
     #[test]
     fn eg_0() {
@@ -30,23 +30,7 @@ mod example_tests {
     }
 
     const TEST_CODES: [&str;6] = {
-        let mut out =  ["";6];
-        let mut idx = 0;
-        let mut start_idx = 0;
-        let input = INPUT[1];
-        let input_len = input.len();
-        let input = input.as_bytes();
-        let mut out_idx = 0;
-        while idx < input_len {
-            if input[idx] == b'\n' {
-                out[out_idx] = input[start_idx..idx].as_ascii().unwrap().as_str();
-                start_idx = idx+1;
-                out_idx += 1;
-            }
-            idx += 1;
-        }
-        out[5] = input[start_idx..input_len].as_ascii().unwrap().as_str();
-        out
+        split_on(b'\n', INPUT[1])
     };
 
     #[test]
