@@ -20,22 +20,29 @@ pub fn solve<S: InputSource>() {
 }
 
 #[cfg(test)]
+const TEST_CODES: [&str;6] = {
+    use crate::shared::split_on;
+    split_on(b'\n', INPUT[1])
+};
+
+#[cfg(test)]
+mod parse_tests {
+    use super::TEST_CODES;
+
+    #[test]
+    fn test_codes_eg_01() {
+        assert_eq!(TEST_CODES.map(str::len), [10, 3, 8, 8, 8, 3])
+    }
+}
+
+#[cfg(test)]
 mod example_tests {
     use super::*;
-    use crate::shared::{Example, split_on};
+    use crate::shared::{Example};
 
     #[test]
     fn eg_0() {
         solve::<Example<0>>()
-    }
-
-    const TEST_CODES: [&str;6] = {
-        split_on(b'\n', INPUT[1])
-    };
-
-    #[test]
-    fn test_codes_parse() {
-        assert_eq!(TEST_CODES.map(str::len), [10, 3, 8, 8, 8, 3])
     }
 
     #[test]
