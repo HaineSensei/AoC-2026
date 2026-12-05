@@ -62,6 +62,8 @@ impl Display {
             },
             Identity => self.0
         };
+
+        // only appears in part 2, but not relevant to part 1 by the authors' construction of the input.
         if x < 10000 {
             Display(x)
         } else {
