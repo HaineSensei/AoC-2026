@@ -175,7 +175,7 @@ const fn parse_as_usize(s: &str) -> Result<usize,&'static str> {
 }
 
 #[cfg(test)]
-mod tests {
+mod parse_tests {
     use super::*;
 
     #[test]
@@ -195,6 +195,11 @@ mod tests {
             ]
         )
     }
+}
+
+#[cfg(test)]
+mod logic_tests {
+    use super::*;
 
     #[test]
     fn test_apply() {
