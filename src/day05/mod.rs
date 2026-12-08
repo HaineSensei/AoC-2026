@@ -1,6 +1,6 @@
 use std::{array::from_fn, str::FromStr};
 
-use crate::shared::count_appearances_in;
+use crate::shared::{count_appearances_in, parse_as_usize};
 
 pub mod a;
 pub mod b;
@@ -73,10 +73,10 @@ impl Display {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-struct Digit(char);
+pub struct Digit(char);
 
 impl Digit {
-    const fn from(x: char) -> Result<Self, &'static str> {
+    pub const fn from(x: char) -> Result<Self, &'static str> {
         if is_digit(x) {
             Ok(Self(x))
         } else {
@@ -84,7 +84,7 @@ impl Digit {
         }
     }
 
-    const fn to_usize(self) -> usize {
+    pub const fn to_usize(self) -> usize {
         match self.0 {
             '0' => 0,
             '1' => 1,
@@ -161,17 +161,6 @@ const impl FromStr for Rule {
             _ => Err("Could not parse as a rule")
         }
     }
-}
-
-const fn parse_as_usize(s: &str) -> Result<usize,&'static str> {
-    let mut idx = 0;
-    let mut out = 0;
-    while idx < s.len() {
-        out *= 10;
-        out+= Digit::from(s.as_bytes()[idx] as char)?.to_usize();
-        idx += 1;
-    }
-    Ok(out)
 }
 
 #[cfg(test)]
