@@ -1,4 +1,5 @@
-use std::{array::from_fn, hash::Hash, marker::Destruct, ops::{Add, Neg, Sub}, str::FromStr};
+use std::{array::from_fn, collections::HashSet, hash::Hash, marker::{Destruct, PhantomData}, ops::{Add, Neg, Sub}, str::FromStr, sync::LazyLock};
+use linear_systems::*;
 
 use crate::shared::*;
 
@@ -164,5 +165,131 @@ where
 
     fn neg(self) -> Self::Output {
         Position(-&self.0, -&self.1)
+    }
+}
+
+static IDS: [LazyLock<HashSet<ID>>;2] = [
+    LazyLock::new(||{
+        LOCATORS[0]
+        .iter()
+        .fold(
+            HashSet::new(),
+            |mut acc, Locator { id, location }| {
+                acc.insert(*id);
+                match location {
+                    Location::Specific(position) => {},
+                    Location::Relative { displacement, relative_id } => {
+                        acc.insert(*relative_id);
+                    },
+                    Location::Between { first_id, second_id } => {
+                        acc.insert(*first_id);
+                        acc.insert(*second_id);
+                    },
+                }
+                acc
+            }
+        )
+    }),
+    LazyLock::new(||{
+        LOCATORS[1]
+        .iter()
+        .fold(
+            HashSet::new(),
+            |mut acc, Locator { id, location }| {
+                acc.insert(*id);
+                match location {
+                    Location::Specific(position) => {},
+                    Location::Relative { displacement, relative_id } => {
+                        acc.insert(*relative_id);
+                    },
+                    Location::Between { first_id, second_id } => {
+                        acc.insert(*first_id);
+                        acc.insert(*second_id);
+                    },
+                }
+                acc
+            }
+        )
+    }),
+];
+
+struct X;
+
+struct Y;
+
+trait Dimension{
+    const X: bool;
+}
+
+impl Dimension for X {
+    const X: bool = true;
+}
+impl Dimension for Y {
+    const X: bool = false;
+}
+
+struct Space<S: InputSource, D: Dimension>(PhantomData<S>, PhantomData<D>);
+
+impl<S: InputSource, D: Dimension> LinearSpace for Space<S, D> {
+    type Variable = ID;
+
+    type Field = f64;
+
+    fn variables() -> impl Iterator<Item = Self::Variable> {
+        IDS[S::SLOT].iter().copied()
+    }
+}
+
+impl<S: InputSource, D: Dimension> Equation<Space<S,D>> for Locator<f64> {
+    fn parameter(&self, v: &<Space<S,D> as LinearSpace>::Variable) -> <Space<S,D> as LinearSpace>::Field {
+        let Self { id, location } = self;
+        match location {
+            Location::Specific(position) => {
+                if v == id {
+                    1.
+                } else {
+                    0.
+                }
+            },
+            Location::Relative { displacement, relative_id } => {
+                if v == id {
+                    1.
+                } else if v == relative_id {
+                    -1.
+                } else {
+                    0.
+                }
+            },
+            Location::Between { first_id, second_id } => {
+                if v == id {
+                    2.
+                } else if v == first_id || v == second_id {
+                    -1.
+                } else {
+                    0.
+                }
+            },
+        }
+    }
+
+    fn result(&self) -> <Space<S,D> as LinearSpace>::Field {
+        let Self { id, location } = self;
+        match location {
+            Location::Specific(position) => {
+                if D::X {
+                    position.0
+                } else {
+                    position.1
+                }
+            },
+            Location::Relative { displacement, relative_id } => {
+                if D::X {
+                    displacement.0
+                } else {
+                    displacement.1
+                }
+            },
+            Location::Between { first_id, second_id } => 0.,
+        }
     }
 }
