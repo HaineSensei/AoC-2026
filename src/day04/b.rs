@@ -16,8 +16,7 @@ pub fn solve<S: InputSource>() {
 fn code<S: InputSource>() -> Code {
     INPUT[S::SLOT]
     .lines()
-    .map(str::chars)
-    .flatten()
+    .flat_map(str::chars)
     .collect::<String>()
     .parse()
     .unwrap()

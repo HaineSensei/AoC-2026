@@ -49,8 +49,8 @@ pub fn solve<S: InputSource>() {
     };
     if S::EXAMPLE {
         match S::SLOT - 1 {
-            0 | 1 | 2 | 3 => assert_eq!(count,1),
-            4 | 5 | 6 | 7 => assert_eq!(count,2),
+            0..=3 => assert_eq!(count,1),
+            4..=7 => assert_eq!(count,2),
             8 => assert_eq!(count, 5),
             9 => assert_eq!(count, 30),
             _ => panic!("Unexpected example slot")

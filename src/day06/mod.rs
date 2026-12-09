@@ -26,9 +26,7 @@ const impl FromStr for Line {
                 let first = parse_as_usize(&s[..dash_idx])?;
                 let rhs_str = split_on_to_maximum(b',', &s[dash_idx+1..]);
                 let rhs_result = rhs_str.map(
-                    const |x| x.map(
-                        const |x| parse_as_usize(x) 
-                    )
+                    const |x| x.map(parse_as_usize)
                 );
                 let mut idx = 0;
                 while idx < 4 {
@@ -83,18 +81,14 @@ const LINES: [&[Line];2] = [
 fn vertex_map(lines: &[Line]) -> HashMap<usize,HashSet<usize>> {
     lines.iter().fold(HashMap::new(),|mut map, line| {
         let first_entry = map.entry(line.first).or_default();
-        for value in &line.rhs {
-            if let Some(rhs_value) = value {
-                first_entry.insert(*rhs_value);
-            }
+        for rhs_value in line.rhs.iter().flatten() {
+            first_entry.insert(*rhs_value);
         }
-        for value in &line.rhs {
-            if let Some(rhs_value) = value {
-                map
-                .entry(*rhs_value)
-                .or_default()
-                .insert(line.first);
-            }
+        for rhs_value in line.rhs.iter().flatten() {
+            map
+            .entry(*rhs_value)
+            .or_default()
+            .insert(line.first);
         }
         map
     })

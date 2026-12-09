@@ -6,7 +6,7 @@ use super::*;
 pub fn solve<S: InputSource>() {
     let mut set = HashSet::from([Display::new()]);
     let mut new_set = set.clone();
-    while new_set.len() != 0 {
+    while !new_set.is_empty() {
         let mut next_set = HashSet::new();
         for display in new_set.iter() {
             for rule in RULES[S::SLOT] {

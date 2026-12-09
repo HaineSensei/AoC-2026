@@ -77,7 +77,7 @@ pub struct Digit(char);
 
 impl Digit {
     pub const fn from(x: char) -> Result<Self, &'static str> {
-        if is_digit(x) {
+        if x.is_ascii_digit() {
             Ok(Self(x))
         } else {
             Err("Invalid digit")
@@ -100,13 +100,6 @@ impl Digit {
         }
     }
 }
-
-const fn is_digit(c: char) -> bool {
-    match c {
-        '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' => true,
-        _ => false
-    }
-} 
 
 #[allow(unused)]
 const DIGIT_STR: &str = "0123456789";
@@ -138,12 +131,12 @@ const impl FromStr for Rule {
             } else {
                 Err("Could not parse digit in Append rule")
             },
-            [b'[',b'*',..] => if let Ok(num) = parse_as_usize(&s[2..s.len()-1]) && match s.as_bytes().last() {Some(b']') => true, _ => false } {
+            [b'[',b'*',..] => if let Ok(num) = parse_as_usize(&s[2..s.len()-1]) && matches!(s.as_bytes().last(), Some(b']')) {
                 Ok(Multiply(num))
             } else {
                 Err("Could not parse number in Multiply rule")
             },
-            [b'[',b'/',..] => if let Ok(num) = parse_as_usize(&s[2..s.len()-1]) && match s.as_bytes().last() {Some(b']') => true, _ => false } {
+            [b'[',b'/',..] => if let Ok(num) = parse_as_usize(&s[2..s.len()-1]) && matches!(s.as_bytes().last(), Some(b']')) {
                 Ok(Divide(num))
             } else {
                 Err("Could not parse number in Divide rule")

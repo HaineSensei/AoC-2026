@@ -1,3 +1,5 @@
+#![allow(clippy::explicit_auto_deref)]
+
 use std::collections::{HashMap, HashSet};
 
 use crate::shared::InputSource;
@@ -35,13 +37,12 @@ pub fn solve<S: InputSource>() {
             unused_locators.remove(&locator);
         }
     }
-    if S::EXAMPLE {
-        if S::SLOT == 1 {
+    if S::EXAMPLE 
+        && S::SLOT == 1 {
             assert_eq!(location_map["B"],Position(10623,13546));
             assert_eq!(location_map["D"],Position(10501,13717));
             assert_eq!(location_map["C"],Position(10410,13777));
             assert_eq!(location_map["SHOVEL"],Position(10185,13797));
-        }
     }
     let Position(a,b) = location_map["SHOVEL"];
     if !S::EXAMPLE {

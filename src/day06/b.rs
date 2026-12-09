@@ -5,7 +5,7 @@ use super::*;
 
 pub fn solve<S: InputSource>() {
     let map = vertex_map(LINES[S::SLOT]);
-    let vertex_count = map.iter().count();
+    let vertex_count = map.len();
     let grid_width = vertex_count.isqrt();
     let corners = map
         .iter()
@@ -25,7 +25,7 @@ pub fn solve<S: InputSource>() {
                 let mut distance = 0;
                 let mut sphere = HashSet::from([corner]);
                 let mut ball = HashMap::from([(corner,0usize)]);
-                while (distance as usize) < grid_width*2 - 2 {
+                while distance < grid_width*2 - 2 {
                     distance += 1;
                     let mut next_sphere = HashSet::new();
                     for point in &sphere {

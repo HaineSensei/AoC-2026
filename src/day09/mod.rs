@@ -126,30 +126,12 @@ impl Tile {
         match self {
             Block => false,
             Damaged => true,
-            UD => match side {
-                Up | Down => true,
-                _ => false
-            },
-            LR => match side {
-                Left | Right => true,
-                _ => false
-            },
-            UL => match side {
-                Up | Left => true,
-                _ => false
-            },
-            UR => match side {
-                Up | Right => true,
-                _ => false
-            },
-            DL => match side {
-                Down | Left => true,
-                _ => false
-            },
-            DR => match side {
-                Down | Right => true,
-                _ => false
-            },
+            UD => matches!(side, Up | Down),
+            UL => matches!(side, Up | Left),
+            UR => matches!(side, Up | Right),
+            DL => matches!(side, Down | Left),
+            DR => matches!(side, Down | Right),
+            LR => matches!(side, Left | Right),
         }
     }
 }
@@ -343,10 +325,9 @@ impl<const DIM: usize> Grid<DIM> {
                 if let Some(tile) = self.simply_deduce_damaged_index(row, col)? {
                     self.0[row][col] = tile;
                     to_remove.insert((row,col));
-                    if let Some(length) = self.loop_length(row, col) {
-                        if length != DIM*DIM - self.1 {
+                    if let Some(length) = self.loop_length(row, col) 
+                        && length != DIM*DIM - self.1 {
                             return Err(())
-                        }
                     }
                 }
             } 
@@ -384,17 +365,14 @@ impl<const DIM: usize> Grid<DIM> {
                 *self = match self.potential_for_damaged_index(row, col)
                 .unwrap()
                 .into_iter()
-                .map(|tile| {
+                .map(|tile| -> Result<_,()> {
                         let mut clone = self.clone();
                         clone.0[row][col] = tile;
                         clone.deduce()?;
                         Ok(clone)
                     }
                 )
-                .filter_map(|x: Result<Grid<DIM>, ()>| match x {
-                    Ok(x) => Some(x),
-                    Err(()) => None
-                })
+                .filter_map(Result::ok)
                 .next() {
                     Some(x) => x,
                     None => return Err(()),

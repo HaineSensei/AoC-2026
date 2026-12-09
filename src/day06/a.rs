@@ -3,7 +3,7 @@ use super::*;
 
 pub fn solve<S: InputSource>() {
     let map = vertex_map(LINES[S::SLOT]);
-    let vertex_count = map.iter().count();
+    let vertex_count = map.len();
     let grid_width = vertex_count.isqrt();
     let corners = map
         .iter()
