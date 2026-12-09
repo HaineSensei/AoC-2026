@@ -16,7 +16,7 @@ pub fn solve<S: InputSource>() {
         )
         .copied()
         .collect::<Vec<_>>();
-    let mut spheres = corners
+    let spheres = corners
         .iter()
         .map(
             |vertex|

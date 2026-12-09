@@ -1,5 +1,5 @@
-#![feature(const_trait_impl, const_array, ascii_char, const_index, const_convert, const_try, const_closures, const_result_unwrap_unchecked, const_option_ops, const_ops, const_cmp, const_destruct)]
-#![allow(unused)]
+#![feature(const_trait_impl, const_array, ascii_char, const_index, const_convert, const_try, const_closures, const_result_unwrap_unchecked, const_option_ops, const_ops, const_cmp, const_destruct, generic_const_items, gca_min_const_items, gca_const_items)]
+#![allow(incomplete_features)]
 
 mod day01;
 mod day02;

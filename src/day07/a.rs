@@ -16,7 +16,6 @@ pub fn solve<S: InputSource>() {
                 },
                 Location::Relative { displacement, relative_id } => {
                     if let Some(other_position) = location_map.get(relative_id) {
-                        let position = 
                         location_map.insert(*id,other_position + displacement);
                         used_locators.push(Locator { id: *id, location: *location });
                     }

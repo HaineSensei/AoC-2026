@@ -1,3 +1,6 @@
+#![allow(unused)]
+#![warn(unused_must_use)] 
+
 use std::{collections::HashMap, hash::Hash, marker::Destruct};
 
 use crate::day05::Digit;

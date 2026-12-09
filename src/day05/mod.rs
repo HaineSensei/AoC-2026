@@ -108,6 +108,7 @@ const fn is_digit(c: char) -> bool {
     }
 } 
 
+#[allow(unused)]
 const DIGIT_STR: &str = "0123456789";
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

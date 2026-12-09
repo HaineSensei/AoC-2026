@@ -1,6 +1,4 @@
-use std::{collections::HashSet, iter::once, sync::LazyLock};
-
-use itertools::Itertools;
+use std::{collections::HashSet, iter::once};
 
 use crate::shared::InputSource;
 use super::*;
@@ -64,7 +62,7 @@ pub fn solve<S: InputSource>() {
 const EXAMPLE_ANSWER_SET_STR: &str = include_str!("input.eg.0.help.reduced.txt");
 
 #[cfg(test)]
-const EXAMPLE_ANSWER_SET: [usize;{count_appearances_in(b' ', EXAMPLE_ANSWER_SET_STR) + 1}] = {
+const EXAMPLE_ANSWER_SET: [usize;count_appearances_in(b' ', EXAMPLE_ANSWER_SET_STR) + 1] = {
     split_on(b' ', EXAMPLE_ANSWER_SET_STR).map(const |x|unsafe {parse_as_usize(x).unwrap_unchecked()})
 };
 

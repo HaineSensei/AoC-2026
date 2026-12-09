@@ -72,6 +72,7 @@ pub fn solve<S: InputSource>() {
     ];
 
     let [[a,b],[c,d]] = opposite_corners;
+    #[cfg(test)]
     let ordered_corners = [corners[a],corners[c],corners[d],corners[b]];
 
     let ordered_corner_idxs = [a,c,d,b];
@@ -87,7 +88,7 @@ pub fn solve<S: InputSource>() {
     }
     let ordered_distances_to_corners = |vertex: usize| ordered_corner_idxs.map(|corner_idx| distance_maps[corner_idx][&vertex]);
 
-    let ordered_distances_into_corner_based_2d_coords = |[d1,d2,d3,d4]: [usize;4]| {
+    let ordered_distances_into_corner_based_2d_coords = |[d1,d2,d3,_d4]: [usize;4]| {
         // c1       c2
         // 
         // c3       c4
@@ -96,6 +97,7 @@ pub fn solve<S: InputSource>() {
         let x = (d1 + d3 - (grid_width - 1)) /2;
         #[cfg(test)]
         {
+            let d4 = _d4;
             assert_eq!(y, (grid_width - 1) - (d3 + d4 - (grid_width - 1))/2);
             assert_eq!(x, (grid_width - 1) - (d2 + d4 - (grid_width - 1))/2);
         }

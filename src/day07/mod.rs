@@ -1,4 +1,4 @@
-use std::{array::from_fn, collections::HashSet, hash::Hash, marker::{Destruct, PhantomData}, ops::{Add, Neg, Sub}, str::FromStr, sync::LazyLock};
+use std::{array::from_fn, collections::HashSet, hash::Hash, marker::{Destruct, PhantomData}, ops::{Add, Neg, Sub}, sync::LazyLock};
 use linear_systems::*;
 
 use crate::shared::*;
@@ -177,8 +177,8 @@ static IDS: [LazyLock<HashSet<ID>>;2] = [
             |mut acc, Locator { id, location }| {
                 acc.insert(*id);
                 match location {
-                    Location::Specific(position) => {},
-                    Location::Relative { displacement, relative_id } => {
+                    Location::Specific(_) => {},
+                    Location::Relative { displacement:_, relative_id } => {
                         acc.insert(*relative_id);
                     },
                     Location::Between { first_id, second_id } => {
@@ -198,8 +198,8 @@ static IDS: [LazyLock<HashSet<ID>>;2] = [
             |mut acc, Locator { id, location }| {
                 acc.insert(*id);
                 match location {
-                    Location::Specific(position) => {},
-                    Location::Relative { displacement, relative_id } => {
+                    Location::Specific(_) => {},
+                    Location::Relative { displacement: _, relative_id } => {
                         acc.insert(*relative_id);
                     },
                     Location::Between { first_id, second_id } => {
@@ -244,14 +244,14 @@ impl<S: InputSource, D: Dimension> Equation<Space<S,D>> for Locator<f64> {
     fn parameter(&self, v: &<Space<S,D> as LinearSpace>::Variable) -> <Space<S,D> as LinearSpace>::Field {
         let Self { id, location } = self;
         match location {
-            Location::Specific(position) => {
+            Location::Specific(_) => {
                 if v == id {
                     1.
                 } else {
                     0.
                 }
             },
-            Location::Relative { displacement, relative_id } => {
+            Location::Relative { displacement: _, relative_id } => {
                 if v == id {
                     1.
                 } else if v == relative_id {
@@ -273,7 +273,7 @@ impl<S: InputSource, D: Dimension> Equation<Space<S,D>> for Locator<f64> {
     }
 
     fn result(&self) -> <Space<S,D> as LinearSpace>::Field {
-        let Self { id, location } = self;
+        let Self { id:_, location } = self;
         match location {
             Location::Specific(position) => {
                 if D::X {
@@ -282,14 +282,14 @@ impl<S: InputSource, D: Dimension> Equation<Space<S,D>> for Locator<f64> {
                     position.1
                 }
             },
-            Location::Relative { displacement, relative_id } => {
+            Location::Relative { displacement, relative_id: _ } => {
                 if D::X {
                     displacement.0
                 } else {
                     displacement.1
                 }
             },
-            Location::Between { first_id, second_id } => 0.,
+            Location::Between { first_id: _, second_id: _ } => 0.,
         }
     }
 }
