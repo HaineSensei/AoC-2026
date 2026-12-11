@@ -7,9 +7,16 @@ name = "AoC-2026"
 version = "0.1.0"
 dependencies = [
  "linear-systems",
+ "rustc-hash",
 ]
 
 [[package]]
 name = "linear-systems"
 version = "0.1.0"
 source = "git+https://github.com/HaineSensei/linear-systems#185cd8347b016ff870466fc9199343c220153524"
+
+[[package]]
+name = "rustc-hash"
+version = "2.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"

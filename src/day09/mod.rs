@@ -1,6 +1,6 @@
 use std::{array::from_fn, collections::HashSet, fmt::{Debug, Display}, gca};
 
-use crate::shared::{count_appearances_in, split_on};
+use crate::shared::{Direction::{self, *}, count_appearances_in, split_on};
 
 pub mod a;
 pub mod b;
@@ -72,27 +72,6 @@ impl Tile {
         }
     }
 }
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-enum Direction {
-    Up,
-    Down,
-    Left,
-    Right
-}
-use Direction::*;
-
-impl Direction {
-    const fn opposite(self) -> Self {
-        match self {
-            Up => Down,
-            Down => Up,
-            Left => Right,
-            Right => Left,
-        }
-    }
-}
-
 
 impl Tile {
     const fn from(byte: u8) -> Option<Self> {

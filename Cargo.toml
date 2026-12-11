@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 linear-systems = { git = "https://github.com/HaineSensei/linear-systems", version = "0.1.0" }
+rustc-hash = "2.1.4"
 
 # Release plus whole-program optimisation. Try with:
 # RUSTFLAGS="-C target-cpu=native" cargo test --profile fastest --test regression

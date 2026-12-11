@@ -62,6 +62,26 @@ pub const fn split_on<const N: usize>(c: u8, s: &str) -> [&str;N] {
     out
 }
 
+pub const fn split_slice_on<const N: usize, T: [const] PartialEq + Copy>(x: T, xs: &[T]) -> [&[T];N] {
+    let mut out = [xs;N];
+    let mut idx = 0; 
+    let mut start_idx = 0;
+    let input = xs;
+    let input_len = input.len();;
+    let mut out_idx = 0;
+    while idx < input_len {
+        if input[idx] == x {
+            out[out_idx] = &input[start_idx..idx];
+            start_idx = idx+1;
+            out_idx += 1;
+        }
+        idx += 1;
+    }
+    assert!(out_idx == N - 1, "split_slice_on: N doesn't match the number of pieces"); 
+    out[out_idx] = &input[start_idx..input_len];
+    out
+}
+
 pub const fn split_slice_on_to_maximum<const MAXIMUM: usize, T: [const] Eq + [const] Destruct>(splitter: T, data: &[T]) -> [Option<&[T]>;MAXIMUM] {
     let mut out =  [None;MAXIMUM];
     let mut idx = 0; 
@@ -114,6 +134,19 @@ pub const fn count_appearances_in(c: u8, s: &str) -> usize {
     count
 }
 
+pub const fn count_appearances_in_slice<T: [const] PartialEq>(x: &T, xs: &[T]) -> usize {
+    let mut count = 0;
+    let mut idx = 0;
+    let len = xs.len();
+    while idx < len {
+        if &xs[idx] == x {
+            count += 1
+        }
+        idx += 1;
+    }
+    count
+}
+
 pub const fn find_first_appearance_in(c: u8, s: &str) -> Option<usize> {
     let mut idx = 0;
     let bytes = s.as_bytes();
@@ -136,4 +169,24 @@ pub const fn parse_as_usize(s: &str) -> Result<usize,&'static str> {
         idx += 1;
     }
     Ok(out)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum Direction {
+    Up,
+    Down,
+    Left,
+    Right
+}
+
+impl Direction {
+    pub const fn opposite(self) -> Self {
+        use Direction::*;
+        match self {
+            Up => Down,
+            Down => Up,
+            Left => Right,
+            Right => Left,
+        }
+    }
 }

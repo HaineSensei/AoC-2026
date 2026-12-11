@@ -63,12 +63,12 @@ fn check(selection: &str) {
 }
 
 macro_rules! regression {
-    ($($name:ident => $selection:literal),* $(,)?) => {
-        $( #[test] fn $name() { check($selection) } )*
+    ($($(#[$attr:meta])* $name:ident => $selection:literal),* $(,)?) => {
+        $( $(#[$attr])* #[test] fn $name() { check($selection) } )*
     };
 }
 
-// Add a line when a part is solved.
+// Add a line when a part is solved. Put `#[ignore = "reason"]` above it to skip it by default.
 regression! {
     day01_part1 => "1a",
     day01_part2 => "1b",
@@ -88,4 +88,8 @@ regression! {
     day08_part2 => "8b",
     day09_part1 => "9a",
     day09_part2 => "9b",
+    #[ignore = "needs about 23GB of memory and takes about 50s on release"]
+    day10_part1 => "10a",
+    #[ignore = "needs about 14GB of memory and takes about 35s on release"]
+    day10_part2 => "10b",
 }
